@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Retail Management System</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --danger: #d93025;
+      --success: #1e8e3e;
+      --border: #d2d2d7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .brand span { color: var(--muted); font-weight: 400; font-size: 0.9rem; margin-left: 6px; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .tab-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .container { max-width: 1120px; margin: 28px auto; padding: 0 20px; }
+    .promo-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .promo-tags span {
+      display: inline-block;
+      background: #eef6ff;
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-right: 6px;
+      font-size: 0.82rem;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    input, select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e5e5ea;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .specs { list-style: none; font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .specs li { margin-bottom: 3px; }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f2;
+    }
+    .price { font-size: 1.25rem; font-weight: 700; }
+    .stock { font-size: 0.85rem; color: var(--success); font-weight: 500; }
+    .stock.out { color: var(--danger); }
+    .buy-controls { display: flex; gap: 8px; }
+    .buy-controls input { width: 72px; text-align: center; }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { background: #b0b0b5; cursor: not-allowed; }
+    .btn-danger { background: var(--danger); flex: initial; padding: 6px 12px; font-size: 0.82rem; }
+    .btn-secondary { background: #e8e8ed; color: var(--text); flex: initial; padding: 6px 12px; font-size: 0.82rem; }
+    .panel {
+      background: #fff;
+      border: 1px solid #e5e5ea;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .panel h2 { font-size: 1.15rem; margin-bottom: 14px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #ececef; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1d1d1f;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      z-index: 50;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    }
+    .toast.error { background: var(--danger); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 16px;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e0e0e5;
+      font-size: 0.92rem;
+    }
+    .receipt-row.total {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: 8px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Apple Retail System <span>Neon PostgreSQL</span></div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabStore" onclick="switchTab('store')">Storefront</button>
+        <button class="tab-btn" id="tabAdmin" onclick="switchTab('admin')">Admin Panel</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- STOREFRONT VIEW -->
+    <section id="storeView">
+      <div class="promo-banner">
+        <strong>Bulk & Order Discounts:</strong>
+        <div class="promo-tags">
+          <span>5% OFF (Qty ≥ 3)</span>
+          <span>10% OFF (Order ≥ $2,000)</span>
+          <span>15% OFF (Order ≥ $5,000)</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button class="pill active" onclick="setFilter('all', this)">All Products</button>
+          <button class="pill" onclick="setFilter('iphone', this)">iPhones</button>
+          <button class="pill" onclick="setFilter('laptop', this)">MacBooks</button>
+          <button class="pill" onclick="setFilter('airpods', this)">AirPods</button>
+        </div>
+        <input type="text" id="searchInput" placeholder="Search model or chip..." oninput="renderStore()" />
+      </div>
+
+      <div id="catalogGrid" class="grid"></div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="adminView" class="hidden">
+      <div id="loginBox" class="panel" style="max-width: 400px; margin: 40px auto;">
+        <h2>Admin Login</h2>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
+          Enter admin password to manage Neon inventory.
+        </p>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>Password</label>
+          <input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') adminLogin()" />
+        </div>
+        <button class="btn" style="width: 100%;" onclick="adminLogin()">Unlock Admin Panel</button>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="margin:0;">Add Product to Neon</h2>
+            <button class="btn-secondary" onclick="adminLogout()">Logout</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="addType" onchange="updateAddFields()">
+                <option value="iphone">iPhone</option>
+                <option value="laptop">MacBook</option>
+                <option value="airpods">AirPods</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ID (Number)</label>
+              <input type="number" id="fId" min="1" placeholder="101" />
+            </div>
+            <div class="form-group">
+              <label>Model</label>
+              <input type="text" id="fModel" placeholder="iPhone_16_Pro" />
+            </div>
+            <div class="form-group" id="gField1">
+              <label id="lField1">Chip</label>
+              <input type="text" id="fField1" placeholder="A18_Pro" />
+            </div>
+            <div class="form-group" id="gField2">
+              <label id="lField2">Storage</label>
+              <input type="text" id="fField2" placeholder="256GB" />
+            </div>
+            <div class="form-group" id="gField3">
+              <label id="lField3">Color</label>
+              <input type="text" id="fField3" placeholder="Black_Titanium" />
+            </div>
+            <div class="form-group hidden" id="gBattery">
+              <label>Battery (hrs)</label>
+              <input type="number" id="fBattery" min="1" max="100" placeholder="30" />
+            </div>
+            <div class="form-group">
+              <label>Price ($)</label>
+              <input type="number" id="fPrice" min="1" max="100000" placeholder="999" />
+            </div>
+            <div class="form-group">
+              <label>Stock</label>
+              <input type="number" id="fStock" min="0" max="100000" placeholder="25" />
+            </div>
+          </div>
+          <button class="btn" onclick="addProduct()">Save to Database</button>
+        </div>
+
+        <div class="panel" style="overflow-x:auto;">
+          <h2>Inventory Management</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>ID</th>
+                <th>Model</th>
+                <th>Details</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div id="receiptModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReceipt()">
+    <div class="modal">
+      <h2 style="margin-bottom: 12px;">Purchase Receipt</h2>
+      <div id="receiptBody"></div>
+      <button class="btn" style="width:100%; margin-top:16px;" onclick="closeReceipt()">Done</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let catalog = { iphones: [], laptops: [], airpods: [] };
+    let currentFilter = 'all';
+    let isAdmin = false;
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = isError ? 'toast error' : 'toast';
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function fmt(str) {
+      return String(str).replace(/_/g, ' ');
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('/api/catalog');
+        catalog = await res.json();
+        renderStore();
+        renderAdminTable();
+      } catch (e) {
+        showToast('Failed to load catalog from C++ server', true);
+      }
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabStore').classList.toggle('active', tab === 'store');
+      document.getElementById('tabAdmin').classList.toggle('active', tab === 'admin');
+      document.getElementById('storeView').classList.toggle('hidden', tab !== 'store');
+      document.getElementById('adminView').classList.toggle('hidden', tab !== 'admin');
+    }
+
+    function setFilter(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderStore();
+    }
+
+    function renderStore() {
+      const grid = document.getElementById('catalogGrid');
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const items = [];
+
+      if (currentFilter === 'all' || currentFilter === 'iphone') {
+        catalog.iphones.forEach(p => items.push({
+          type: 'iphone', label: 'iPhone', id: p.id, model: p.model, price: p.price, stock: p.stock,
+          specs: [`Chip: ${fmt(p.chip)}`, `Storage: ${fmt(p.storage)}`, `Color: ${fmt(p.color)}`]
+        }));
+      }
+      if (currentFilter === 'all' || currentFilter === 'laptop') {
+        catalog.laptops.forEach(p => items.push({
+          type: 'laptop', label: 'MacBook', id: p.id, model: p.model, price: p.price, stock: p.stock,
+          specs: [`Chip: ${fmt(p.chip)}`, `RAM: ${fmt(p.ram)}`, `Storage: ${fmt(p.storage)}`]
+        }));
+      }
+      if (currentFilter === 'all' || currentFilter === 'airpods') {
+        catalog.airpods.forEach(p => items.push({
+          type: 'airpods', label: 'AirPods', id: p.id, model: p.model, price: p.price, stock: p.stock,
+          specs: [`Generation: ${fmt(p.generation)}`, `Feature: ${fmt(p.feature)}`, `Battery: ${p.battery} hrs`]
+        }));
+      }
+
+      const filtered = items.filter(it =>
+        fmt(it.model).toLowerCase().includes(q) || it.specs.some(s => s.toLowerCase().includes(q))
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--muted);">
+          No products found. Switch to <strong>Admin Panel</strong> to add items.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(it => `
+        <div class="card">
+          <div>
+            <span class="badge">${it.label} • ID #${it.id}</span>
+            <h3>${fmt(it.model)}</h3>
+            <ul class="specs">${it.specs.map(s => `<li>${s}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">$${it.price.toLocaleString()}</span>
+              <span class="stock ${it.stock === 0 ? 'out' : ''}">
+                ${it.stock > 0 ? `${it.stock} in stock` : 'Out of stock'}
+              </span>
+            </div>
+            <div class="buy-controls">
+              <input type="number" id="qty-${it.type}-${it.id}" value="1" min="1" max="${it.stock || 1}" ${it.stock === 0 ? 'disabled' : ''} />
+              <button class="btn" onclick="buyProduct('${it.type}', ${it.id})" ${it.stock === 0 ? 'disabled' : ''}>Buy Now</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function buyProduct(type, id) {
+      const qty = document.getElementById(`qty-${type}-${id}`).value;
+      const body = new URLSearchParams({ type, id, qty });
+
+      const res = await fetch('/api/buy', { method: 'POST', body });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showToast(data.error || 'Purchase failed', true);
+        return;
+      }
+
+      document.getElementById('receiptBody').innerHTML = `
+        <div class="receipt-row"><span>Product</span><strong>${fmt(data.product)}</strong></div>
+        <div class="receipt-row"><span>Quantity</span><span>${data.qty}</span></div>
+        <div class="receipt-row"><span>Unit Price</span><span>$${data.unitPrice.toLocaleString()}</span></div>
+        <div class="receipt-row"><span>Discount</span><span>${data.discountMsg}</span></div>
+        <div class="receipt-row"><span>Discount Saved</span><span>-$${data.discount.toLocaleString()}</span></div>
+        <div class="receipt-row total"><span>TOTAL PAID</span><span>$${data.total.toLocaleString()}</span></div>
+      `;
+      document.getElementById('receiptModal').classList.remove('hidden');
+      await loadCatalog();
+    }
+
+    function closeReceipt() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    async function adminLogin() {
+      const password = document.getElementById('adminPass').value;
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        body: new URLSearchParams({ password })
+      });
+      if (res.ok) {
+        isAdmin = true;
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        renderAdminTable();
+        showToast('Admin unlocked');
+      } else {
+        showToast('Wrong password', true);
+      }
+    }
+
+    function adminLogout() {
+      isAdmin = false;
+      document.getElementById('adminPass').value = '';
+      document.getElementById('loginBox').classList.remove('hidden');
+      document.getElementById('adminDashboard').classList.add('hidden');
+    }
+
+    function updateAddFields() {
+      const t = document.getElementById('addType').value;
+      const gBat = document.getElementById('gBattery');
+      if (t === 'iphone') {
+        document.getElementById('lField1').textContent = 'Chip';
+        document.getElementById('fField1').placeholder = 'A18_Pro';
+        document.getElementById('lField2').textContent = 'Storage';
+        document.getElementById('fField2').placeholder = '256GB';
+        document.getElementById('lField3').textContent = 'Color';
+        document.getElementById('fField3').placeholder = 'Black_Titanium';
+        gBat.classList.add('hidden');
+      } else if (t === 'laptop') {
+        document.getElementById('lField1').textContent = 'Chip';
+        document.getElementById('fField1').placeholder = 'M4_Pro';
+        document.getElementById('lField2').textContent = 'RAM';
+        document.getElementById('fField2').placeholder = '16GB';
+        document.getElementById('lField3').textContent = 'Storage';
+        document.getElementById('fField3').placeholder = '512GB';
+        gBat.classList.add('hidden');
+      } else {
+        document.getElementById('lField1').textContent = 'Generation';
+        document.getElementById('fField1').placeholder = '2nd_Gen';
+        document.getElementById('lField2').textContent = 'Feature';
+        document.getElementById('fField2').placeholder = 'ANC';
+        document.getElementById('lField3').textContent = 'Notes (unused)';
+        document.getElementById('fField3').placeholder = '-';
+        gBat.classList.remove('hidden');
+      }
+    }
+
+    async function addProduct() {
+      const body = new URLSearchParams({
+        type: document.getElementById('addType').value,
+        id: document.getElementById('fId').value,
+        model: document.getElementById('fModel').value.trim().replace(/\s+/g, '_'),
+        field1: document.getElementById('fField1').value.trim().replace(/\s+/g, '_'),
+        field2: document.getElementById('fField2').value.trim().replace(/\s+/g, '_'),
+        field3: document.getElementById('fField3').value.trim().replace(/\s+/g, '_'),
+        battery: document.getElementById('fBattery').value || '24',
+        price: document.getElementById('fPrice').value,
+        stock: document.getElementById('fStock').value
+      });
+
+      const res = await fetch('/api/add', { method: 'POST', body });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Failed to add product', true);
+        return;
+      }
+      showToast('Saved to Neon PostgreSQL!');
+      ['fId','fModel','fField1','fField2','fField3','fBattery','fPrice','fStock'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      await loadCatalog();
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminTableBody');
+      const rows = [];
+
+      catalog.iphones.forEach(p => rows.push({
+        type: 'iphone', cat: 'iPhone', id: p.id, model: p.model,
+        details: `${fmt(p.chip)} • ${fmt(p.storage)} • ${fmt(p.color)}`, price: p.price, stock: p.stock
+      }));
+      catalog.laptops.forEach(p => rows.push({
+        type: 'laptop', cat: 'MacBook', id: p.id, model: p.model,
+        details: `${fmt(p.chip)} • ${fmt(p.ram)} • ${fmt(p.storage)}`, price: p.price, stock: p.stock
+      }));
+      catalog.airpods.forEach(p => rows.push({
+        type: 'airpods', cat: 'AirPods', id: p.id, model: p.model,
+        details: `${fmt(p.generation)} • ${fmt(p.feature)} • ${p.battery}h`, price: p.price, stock: p.stock
+      }));
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.cat}</td>
+          <td>${r.id}</td>
+          <td><strong>${fmt(r.model)}</strong></td>
+          <td>${r.details}</td>
+          <td>$${r.price}</td>
+          <td>
+            <input type="number" id="stk-${r.type}-${r.id}" value="${r.stock}" min="0" style="width:75px; padding:4px 8px;" />
+          </td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn-secondary" onclick="updateStock('${r.type}', ${r.id})">Update</button>
+            <button class="btn-danger" onclick="deleteProduct('${r.type}', ${r.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function updateStock(type, id) {
+      const stock = document.getElementById(`stk-${type}-${id}`).value;
+      const res = await fetch('/api/stock', {
+        method: 'POST',
+        body: new URLSearchParams({ type, id, stock })
+      });
+      const data = await res.json();
+      if (!res.ok) return showToast(data.error || 'Update failed', true);
+      showToast('Stock updated in Neon!');
+      await loadCatalog();
+    }
+
+    async function deleteProduct(type, id) {
+      if (!confirm('Delete this product from Neon?')) return;
+      const res = await fetch('/api/delete', {
+        method: 'POST',
+        body: new URLSearchParams({ type, id })
+      });
+      const data = await res.json();
+      if (!res.ok) return showToast(data.error || 'Delete failed', true);
+      showToast('Product deleted');
+      await loadCatalog();
+    }
+
+    loadCatalog();
+  </script>
+</body>
+</html>
