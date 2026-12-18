@@ -4,459 +4,1200 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apple Retail Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* ============================================================
+       SHADCN/UI ZINC DESIGN TOKENS
+       ============================================================ */
     :root {
-      --bg: #f5f5f7;
+      --background: #ffffff;
+      --foreground: #09090b;
       --card: #ffffff;
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --danger: #d93025;
-      --success: #1e8e3e;
-      --border: #d2d2d7;
+      --card-foreground: #09090b;
+      --popover: #ffffff;
+      --popover-foreground: #09090b;
+      --primary: #18181b;
+      --primary-hover: #27272a;
+      --primary-foreground: #fafafa;
+      --secondary: #f4f4f5;
+      --secondary-hover: #e4e4e7;
+      --secondary-foreground: #18181b;
+      --muted: #f4f4f5;
+      --muted-foreground: #71717a;
+      --accent: #f4f4f5;
+      --accent-foreground: #18181b;
+      --destructive: #dc2626;
+      --destructive-hover: #b91c1c;
+      --destructive-foreground: #fafafa;
+      --destructive-soft: #fef2f2;
+      --destructive-border: #fecaca;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --input: #e4e4e7;
+      --ring: #18181b;
+      --ring-soft: rgba(24, 24, 27, 0.12);
+      --header-bg: rgba(255, 255, 255, 0.82);
+      --surface-subtle: #fafafa;
+      --row-hover: rgba(244, 244, 245, 0.65);
+      --overlay: rgba(0, 0, 0, 0.5);
+      --radius: 0.5rem;
+      --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.16), 0 4px 10px -4px rgba(0, 0, 0, 0.08);
     }
+
+    [data-theme="dark"] {
+      --background: #09090b;
+      --foreground: #fafafa;
+      --card: #0c0c0f;
+      --card-foreground: #fafafa;
+      --popover: #0c0c0f;
+      --popover-foreground: #fafafa;
+      --primary: #fafafa;
+      --primary-hover: #e4e4e7;
+      --primary-foreground: #18181b;
+      --secondary: #27272a;
+      --secondary-hover: #3f3f46;
+      --secondary-foreground: #fafafa;
+      --muted: #18181b;
+      --muted-foreground: #a1a1aa;
+      --accent: #27272a;
+      --accent-foreground: #fafafa;
+      --destructive: #ef4444;
+      --destructive-hover: #dc2626;
+      --destructive-foreground: #fafafa;
+      --destructive-soft: rgba(127, 29, 29, 0.28);
+      --destructive-border: rgba(239, 68, 68, 0.4);
+      --success: #4ade80;
+      --success-soft: rgba(20, 83, 45, 0.28);
+      --success-border: rgba(74, 222, 128, 0.3);
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --input: #27272a;
+      --ring: #d4d4d8;
+      --ring-soft: rgba(212, 212, 216, 0.18);
+      --header-bg: rgba(9, 9, 11, 0.82);
+      --surface-subtle: #111114;
+      --row-hover: rgba(39, 39, 42, 0.45);
+      --overlay: rgba(0, 0, 0, 0.72);
+      --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ============================================================
+       BASE & TYPOGRAPHY
+       ============================================================ */
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
       line-height: 1.5;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 150ms ease, color 150ms ease;
     }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* ============================================================
+       STICKY HEADER & NAVIGATION
+       ============================================================ */
     header {
-      background: rgba(255, 255, 255, 0.88);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
+
     .nav {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 0 24px;
+      min-height: 60px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
-    .brand span { color: var(--muted); font-weight: 400; font-size: 0.9rem; margin-left: 6px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-    .tab-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
-    .cart-btn {
-      border: 1px solid var(--accent);
-      background: #eef6ff;
-      color: var(--accent);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
+
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.025em;
+      color: var(--foreground);
     }
-    .cart-btn:hover { background: #e0efff; }
-    .cart-count {
-      background: var(--accent);
-      color: #fff;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: calc(var(--radius) - 2px);
+      background: var(--primary);
+      color: var(--primary-foreground);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
+      flex-shrink: 0;
     }
-    .container { max-width: 1120px; margin: 28px auto; padding: 0 20px; }
-    .promo-banner {
-      background: #fff;
+
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--muted-foreground);
+      background: var(--secondary);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
+      padding: 1px 8px;
+      border-radius: 9999px;
+      line-height: 1.5;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented TabsList (Storefront / Admin) */
+    .tabs {
+      display: inline-flex;
+      align-items: center;
+      background: var(--muted);
+      padding: 3px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      height: 30px;
+      padding: 0 12px;
+      border-radius: calc(var(--radius) - 3px);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .tab-btn:hover { color: var(--foreground); }
+
+    .tab-btn.active {
+      background: var(--background);
+      color: var(--foreground);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tab-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring-soft);
+    }
+
+    /* Outline Cart Trigger & Icon Button */
+    .cart-btn {
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: calc(var(--radius) - 2px);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    .cart-btn:focus-visible,
+    .icon-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring-soft);
+    }
+
+    .cart-count {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      border-radius: calc(var(--radius) - 2px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    /* ============================================================
+       LAYOUT & ALERT CALLOUT
+       ============================================================ */
+    .container {
+      max-width: 1180px;
+      margin: 28px auto 48px;
+      padding: 0 24px;
+    }
+
+    .page-heading {
       margin-bottom: 18px;
+    }
+
+    .page-heading h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--foreground);
+    }
+
+    .page-heading p {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+    }
+
+    .promo-banner {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.9rem;
+      font-size: 0.8125rem;
     }
+
+    .promo-lead {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--foreground);
+      font-weight: 500;
+    }
+
+    .promo-lead svg { color: var(--muted-foreground); flex-shrink: 0; }
+
+    .promo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .promo-tags span {
-      display: inline-block;
-      background: #eef6ff;
-      color: var(--accent);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      margin-right: 6px;
-      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-weight: 500;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
     }
+
+    /* ============================================================
+       CONTROLS TOOLBAR & INPUTS
+       ============================================================ */
     .controls-panel {
-      background: #fff;
-      border: 1px solid #e5e5ea;
-      border-radius: 14px;
-      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: var(--shadow-xs);
     }
+
     .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      border: 1px solid var(--border);
-      background: #fff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
-    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .query-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
+      justify-content: space-between;
     }
-    .query-row .search-box { flex: 2 1 220px; }
+
+    /* Category Segmented TabsList */
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      background: var(--muted);
+      padding: 3px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .pill {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      height: 28px;
+      padding: 0 12px;
+      border-radius: calc(var(--radius) - 3px);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .pill:hover { color: var(--foreground); }
+
+    .pill.active {
+      background: var(--background);
+      color: var(--foreground);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pill:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring-soft);
+    }
+
+    .query-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 2 1 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted-foreground);
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      padding-left: 34px !important;
+    }
+
     .price-range {
       display: flex;
       align-items: center;
       gap: 6px;
       flex: 1 1 210px;
     }
-    .price-range input { width: 100%; min-width: 84px; }
-    .price-range span { color: var(--muted); font-size: 0.9rem; }
-    .sort-box { flex: 1 1 180px; }
-    input, select {
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.92rem;
-      background: #fff;
-      color: var(--text);
+
+    .price-range input {
+      width: 100%;
+      min-width: 82px;
+      font-variant-numeric: tabular-nums;
     }
+
+    .price-range span {
+      color: var(--muted-foreground);
+      font-size: 0.8125rem;
+    }
+
+    .sort-box {
+      flex: 1 1 180px;
+    }
+
+    input, select {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--input);
+      border-radius: calc(var(--radius) - 2px);
+      font-size: 0.875rem;
+      background: var(--background);
+      color: var(--foreground);
+      box-shadow: var(--shadow-xs);
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    input::placeholder {
+      color: var(--muted-foreground);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px var(--ring-soft);
+    }
+
+    input:disabled, select:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: var(--muted);
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      cursor: pointer;
+    }
+
     .results-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+
+    /* ============================================================
+       BUTTONS (DEFAULT, OUTLINE/SECONDARY, DESTRUCTIVE, GHOST)
+       ============================================================ */
+    .btn {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: 1px solid transparent;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: calc(var(--radius) - 2px);
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-xs);
+      transition: background-color 140ms ease, opacity 140ms ease, box-shadow 140ms ease;
+      flex: 1;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+    .btn:focus-visible,
+    .btn-secondary:focus-visible,
+    .btn-danger:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring-soft);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      height: 32px;
+      padding: 0 12px;
+      border-radius: calc(var(--radius) - 2px);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      box-shadow: var(--shadow-xs);
+      transition: background-color 140ms ease, border-color 140ms ease;
+      flex: initial;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background: var(--destructive);
+      color: var(--destructive-foreground);
+      border: 1px solid transparent;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: calc(var(--radius) - 2px);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      box-shadow: var(--shadow-xs);
+      transition: background-color 140ms ease;
+      flex: initial;
+    }
+
+    .btn-danger:hover { background: var(--destructive-hover); }
+
+    /* ============================================================
+       CATALOG GRID & PRODUCT CARDS
+       ============================================================ */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
     }
+
     .card {
       background: var(--card);
-      border: 1px solid #e5e5ea;
-      border-radius: 18px;
+      color: var(--card-foreground);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--shadow-xs);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
+
     .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .in-cart-tag {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: #eef6ff;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--secondary-foreground);
+      background: var(--secondary);
+      border: 1px solid var(--border);
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: 9999px;
+      font-variant-numeric: tabular-nums;
     }
-    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .specs { list-style: none; font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-    .specs li { margin-bottom: 3px; }
-    .price-row {
+
+    .in-cart-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary-foreground);
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card h3 {
+      font-size: 1.075rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      color: var(--foreground);
+    }
+
+    .specs {
+      list-style: none;
+      font-size: 0.8125rem;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .specs li {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #f0f0f2;
+      gap: 12px;
     }
-    .price { font-size: 1.25rem; font-weight: 700; }
-    .stock { font-size: 0.85rem; color: var(--success); font-weight: 500; }
-    .stock.out { color: var(--danger); }
-    .buy-controls { display: flex; gap: 8px; }
-    .buy-controls input { width: 72px; text-align: center; }
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
+
+    .spec-label { color: var(--muted-foreground); }
+    .spec-val { color: var(--foreground); font-weight: 500; text-align: right; }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.25rem;
       font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-      flex: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
     }
-    .btn:hover { background: var(--accent-hover); }
-    .btn:disabled { background: #b0b0b5; cursor: not-allowed; }
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      flex: initial;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .btn-secondary {
-      background: #e8e8ed;
-      color: var(--text);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      flex: initial;
-      padding: 7px 12px;
-      font-size: 0.85rem;
+
+    .stock {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
       font-weight: 500;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-variant-numeric: tabular-nums;
     }
-    .btn-secondary:hover { background: #dcdce2; }
+
+    .stock::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: currentColor;
+    }
+
+    .stock.out {
+      color: var(--destructive);
+      background: var(--destructive-soft);
+      border-color: var(--destructive-border);
+    }
+
+    .buy-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .buy-controls input {
+      width: 68px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       ADMIN PANELS, FORMS & DATA TABLE
+       ============================================================ */
     .panel {
-      background: #fff;
-      border: 1px solid #e5e5ea;
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-xs);
     }
-    .panel h2 { font-size: 1.15rem; margin-bottom: 14px; }
+
+    .panel h2 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
+    }
+
+    .panel-desc {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      margin-bottom: 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-head .panel-desc { margin-bottom: 0; }
+
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
-    .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #ececef; }
-    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
-    .hidden { display: none !important; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--foreground);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      height: 40px;
+      color: var(--muted-foreground);
+      font-weight: 500;
+      font-size: 0.78rem;
+      background: var(--surface-subtle);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background-color 120ms ease;
+    }
+
+    tbody tr:hover {
+      background: var(--row-hover);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .actions-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stock-input {
+      width: 72px;
+      height: 32px;
+      padding: 0 8px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       TOAST (SONNER STYLE)
+       ============================================================ */
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #1d1d1f;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+      background: var(--popover);
+      color: var(--popover-foreground);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      font-weight: 500;
       z-index: 60;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+      max-width: 360px;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .toast.error { background: var(--danger); }
+
+    .toast.error {
+      background: var(--destructive);
+      color: var(--destructive-foreground);
+      border-color: var(--destructive);
+    }
+
+    /* ============================================================
+       DIALOG (RECEIPT MODAL)
+       ============================================================ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: var(--overlay);
+      backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 50;
       padding: 16px;
+      animation: fadeIn 140ms ease;
     }
+
     .modal {
-      background: #fff;
-      border-radius: 18px;
+      background: var(--card);
+      color: var(--card-foreground);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
       max-width: 460px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+      box-shadow: var(--shadow-lg);
+      animation: dialogIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    .modal h2 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .modal-desc {
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
+      margin: 2px 0 16px;
+    }
+
     .receipt-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
       padding: 8px 0;
-      border-bottom: 1px dashed #e0e0e5;
-      font-size: 0.92rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
     }
-    .receipt-sub { display: block; font-size: 0.78rem; color: var(--muted); }
+
+    .receipt-row.summary {
+      border-bottom-style: dashed;
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
+    }
+
+    .receipt-row.summary span:last-child {
+      color: var(--foreground);
+      font-weight: 500;
+    }
+
+    .receipt-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-top: 1px;
+    }
+
     .receipt-row.total {
       border-bottom: none;
-      font-weight: 700;
-      font-size: 1.1rem;
+      font-weight: 600;
+      font-size: 1rem;
       margin-top: 8px;
-      color: var(--accent);
+      padding-top: 10px;
+      color: var(--foreground);
+      letter-spacing: -0.02em;
     }
-    /* Slide-over Shopping Cart Drawer */
+
+    /* ============================================================
+       SHEET (SLIDE-OVER SHOPPING CART DRAWER)
+       ============================================================ */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.42);
+      background: var(--overlay);
+      backdrop-filter: blur(2px);
       z-index: 45;
       display: flex;
       justify-content: flex-end;
+      animation: fadeIn 150ms ease;
     }
+
     .drawer {
-      background: #fff;
-      width: min(440px, 100vw);
+      background: var(--background);
+      color: var(--foreground);
+      border-left: 1px solid var(--border);
+      width: min(430px, 100vw);
       height: 100vh;
       display: flex;
       flex-direction: column;
-      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
+      box-shadow: var(--shadow-lg);
+      animation: sheetIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .drawer-header {
-      padding: 18px 20px;
-      border-bottom: 1px solid #e5e5ea;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 12px;
     }
-    .drawer-header h2 { font-size: 1.15rem; }
-    .drawer-header p { font-size: 0.82rem; color: var(--muted); }
+
+    .drawer-header h2 {
+      font-size: 1.075rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .drawer-header p {
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+    }
+
     .close-btn {
-      background: #f0f0f3;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      line-height: 1;
+      background: transparent;
+      border: 1px solid transparent;
+      width: 30px;
+      height: 30px;
+      border-radius: calc(var(--radius) - 2px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      color: var(--text);
+      color: var(--muted-foreground);
+      transition: background-color 140ms ease, color 140ms ease;
     }
+
+    .close-btn:hover {
+      background: var(--accent);
+      color: var(--foreground);
+    }
+
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 20px;
+      padding: 8px 20px;
     }
+
     .cart-empty {
       text-align: center;
-      color: var(--muted);
-      padding: 48px 16px;
-      font-size: 0.92rem;
+      color: var(--muted-foreground);
+      padding: 56px 20px;
+      font-size: 0.875rem;
+      line-height: 1.6;
     }
+
     .cart-item {
-      border-bottom: 1px solid #ececef;
+      border-bottom: 1px solid var(--border);
       padding: 14px 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
+
+    .cart-item:last-child { border-bottom: none; }
+
     .cart-item-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
     }
-    .cart-item-title { font-weight: 600; font-size: 0.98rem; }
-    .cart-item-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .cart-item-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: -0.015em;
+    }
+
+    .cart-item-meta {
+      font-size: 0.78rem;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .cart-item-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+
     .qty-stepper {
       display: inline-flex;
       align-items: center;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: calc(var(--radius) - 2px);
       overflow: hidden;
+      background: var(--background);
     }
+
     .qty-stepper button {
-      background: #f5f5f7;
+      background: transparent;
       border: none;
-      width: 30px;
-      height: 30px;
-      font-size: 1rem;
-      font-weight: 600;
+      color: var(--foreground);
+      width: 28px;
+      height: 28px;
+      font-size: 0.95rem;
       cursor: pointer;
+      transition: background-color 120ms ease;
     }
+
+    .qty-stepper button:hover { background: var(--accent); }
+
     .qty-stepper span {
-      min-width: 32px;
+      min-width: 30px;
       text-align: center;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      line-height: 28px;
     }
+
     .link-danger {
       background: none;
       border: none;
-      color: var(--danger);
-      font-size: 0.82rem;
+      color: var(--muted-foreground);
+      font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
+      transition: color 120ms ease;
     }
+
+    .link-danger:hover { color: var(--destructive); }
+
     .drawer-footer {
-      border-top: 1px solid #e5e5ea;
-      padding: 16px 20px;
-      background: #fafafa;
+      border-top: 1px solid var(--border);
+      padding: 16px 20px 20px;
+      background: var(--surface-subtle);
     }
+
     .tier-box {
-      background: #eef6ff;
-      color: #0b4f9c;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 9px 12px;
+      font-size: 0.78rem;
       font-weight: 500;
       margin-bottom: 12px;
+      line-height: 1.4;
     }
+
     .tier-box.max {
-      background: #e9f7ed;
-      color: #166534;
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
     }
+
     .drawer-actions {
       display: flex;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .drawer-actions .btn-secondary {
+      height: 36px;
+      padding: 0 14px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes sheetIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    @keyframes dialogIn {
+      from { opacity: 0; transform: scale(0.96) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .nav { padding: 10px 16px; }
+      .container { padding: 0 16px; margin-top: 20px; }
+      .brand-badge { display: none; }
+      .filter-group { width: 100%; overflow-x: auto; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <div class="brand">Apple Retail System <span>Neon PostgreSQL</span></div>
-      <div class="tabs">
-        <button class="tab-btn active" id="tabStore" onclick="switchTab('store')">Storefront</button>
-        <button class="tab-btn" id="tabAdmin" onclick="switchTab('admin')">Admin Panel</button>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+            <path d="M12 18h.01"></path>
+          </svg>
+        </span>
+        <span>Apple Retail</span>
+        <span class="brand-badge">Neon DB</span>
+      </div>
+
+      <div class="header-actions">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" id="tabStore" onclick="switchTab('store')">Storefront</button>
+          <button class="tab-btn" id="tabAdmin" onclick="switchTab('admin')">Admin Panel</button>
+        </div>
+
         <button class="cart-btn" id="cartToggleBtn" onclick="openCart()">
-          Cart <span class="cart-count" id="cartCount">0</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+          </svg>
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
         </button>
+
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme"></button>
       </div>
     </div>
   </header>
@@ -464,12 +1205,23 @@
   <div class="container">
     <!-- STOREFRONT VIEW -->
     <section id="storeView">
+      <div class="page-heading">
+        <h1>Storefront</h1>
+        <p>Browse inventory, filter by specs or price, and combine items into one discounted order.</p>
+      </div>
+
       <div class="promo-banner">
-        <strong>Basket Discounts (Apply Across Combined Orders):</strong>
+        <div class="promo-lead">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path>
+            <path d="M7 7h.01"></path>
+          </svg>
+          <span>Tiered Basket Discounts</span>
+        </div>
         <div class="promo-tags">
-          <span>5% OFF (Qty ≥ 3)</span>
-          <span>10% OFF (Order ≥ $2,000)</span>
-          <span>15% OFF (Order ≥ $5,000)</span>
+          <span>5% OFF · Qty ≥ 3</span>
+          <span>10% OFF · Order ≥ $2,000</span>
+          <span>15% OFF · Order ≥ $5,000</span>
         </div>
       </div>
 
@@ -485,13 +1237,19 @@
         </div>
 
         <div class="query-row">
-          <input
-            type="text"
-            id="searchInput"
-            class="search-box"
-            placeholder="Search model or chip (e.g., iPhone 16, M4 Pro, ANC)..."
-            oninput="scheduleStoreReload()"
-          />
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-box"
+              placeholder="Search model or chip (e.g., iPhone 16, M4 Pro, ANC)..."
+              oninput="scheduleStoreReload()"
+            />
+          </div>
           <div class="price-range">
             <input type="number" id="minPriceInput" min="0" placeholder="Min $" oninput="scheduleStoreReload()" />
             <span>–</span>
@@ -516,28 +1274,34 @@
 
     <!-- ADMIN VIEW -->
     <section id="adminView" class="hidden">
-      <div id="loginBox" class="panel" style="max-width: 400px; margin: 40px auto;">
+      <div id="loginBox" class="panel" style="max-width: 390px; margin: 48px auto;">
         <h2>Admin Login</h2>
-        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
-          Enter admin password to manage Neon inventory.
-        </p>
-        <div class="form-group" style="margin-bottom: 12px;">
-          <label>Password</label>
+        <p class="panel-desc">Enter your password to manage Neon PostgreSQL inventory.</p>
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="adminPass">Password</label>
           <input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') adminLogin()" />
         </div>
         <button class="btn" style="width: 100%;" onclick="adminLogin()">Unlock Admin Panel</button>
       </div>
 
       <div id="adminDashboard" class="hidden">
+        <div class="page-heading">
+          <h1>Admin Panel</h1>
+          <p>Create products, update stock counts, or remove items from the database.</p>
+        </div>
+
         <div class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <h2 style="margin:0;">Add Product to Neon</h2>
+          <div class="panel-head">
+            <div>
+              <h2>Add Product</h2>
+              <p class="panel-desc">Insert a new device into the corresponding Neon table.</p>
+            </div>
             <button class="btn-secondary" onclick="adminLogout()">Logout</button>
           </div>
 
           <div class="form-grid">
             <div class="form-group">
-              <label>Category</label>
+              <label for="addType">Category</label>
               <select id="addType" onchange="updateAddFields()">
                 <option value="iphone">iPhone</option>
                 <option value="laptop">MacBook</option>
@@ -545,63 +1309,66 @@
               </select>
             </div>
             <div class="form-group">
-              <label>ID (Number)</label>
+              <label for="fId">ID (Number)</label>
               <input type="number" id="fId" min="1" placeholder="101" />
             </div>
             <div class="form-group">
-              <label>Model</label>
+              <label for="fModel">Model</label>
               <input type="text" id="fModel" placeholder="iPhone_16_Pro" />
             </div>
             <div class="form-group" id="gField1">
-              <label id="lField1">Chip</label>
+              <label id="lField1" for="fField1">Chip</label>
               <input type="text" id="fField1" placeholder="A18_Pro" />
             </div>
             <div class="form-group" id="gField2">
-              <label id="lField2">Storage</label>
+              <label id="lField2" for="fField2">Storage</label>
               <input type="text" id="fField2" placeholder="256GB" />
             </div>
             <div class="form-group" id="gField3">
-              <label id="lField3">Color</label>
+              <label id="lField3" for="fField3">Color</label>
               <input type="text" id="fField3" placeholder="Black_Titanium" />
             </div>
             <div class="form-group hidden" id="gBattery">
-              <label>Battery (hrs)</label>
+              <label for="fBattery">Battery (hrs)</label>
               <input type="number" id="fBattery" min="1" max="100" placeholder="30" />
             </div>
             <div class="form-group">
-              <label>Price ($)</label>
+              <label for="fPrice">Price ($)</label>
               <input type="number" id="fPrice" min="1" max="100000" placeholder="999" />
             </div>
             <div class="form-group">
-              <label>Stock</label>
+              <label for="fStock">Stock</label>
               <input type="number" id="fStock" min="0" max="100000" placeholder="25" />
             </div>
           </div>
-          <button class="btn" onclick="addProduct()">Save to Database</button>
+          <button class="btn" style="flex: initial;" onclick="addProduct()">Save to Database</button>
         </div>
 
-        <div class="panel" style="overflow-x:auto;">
+        <div class="panel">
           <h2>Inventory Management</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>ID</th>
-                <th>Model</th>
-                <th>Details</th>
-                <th>Price</th>
-                <th>Stock</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="adminTableBody"></tbody>
-          </table>
+          <p class="panel-desc">All items currently stored across iPhones, MacBooks, and AirPods.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>ID</th>
+                  <th>Model</th>
+                  <th>Details</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- SHOPPING CART DRAWER -->
+  <!-- SHOPPING CART SHEET -->
   <div id="cartDrawerBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this) closeCart()">
     <aside class="drawer" role="dialog" aria-label="Shopping Cart">
       <div class="drawer-header">
@@ -609,19 +1376,25 @@
           <h2>Shopping Cart</h2>
           <p id="cartHeaderSubtitle">0 items in basket</p>
         </div>
-        <button class="close-btn" aria-label="Close cart" onclick="closeCart()">×</button>
+        <button class="close-btn" aria-label="Close cart" onclick="closeCart()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
       </div>
       <div class="drawer-body" id="cartItemsList"></div>
       <div class="drawer-footer" id="cartFooter"></div>
     </aside>
   </div>
 
-  <!-- RECEIPT MODAL -->
+  <!-- RECEIPT DIALOG -->
   <div id="receiptModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReceipt()">
-    <div class="modal">
-      <h2 style="margin-bottom: 12px;">Order Receipt</h2>
+    <div class="modal" role="dialog" aria-label="Order Receipt">
+      <h2>Order Receipt</h2>
+      <p class="modal-desc">Inventory has been updated atomically in Neon PostgreSQL.</p>
       <div id="receiptBody"></div>
-      <button class="btn" style="width:100%; margin-top:16px;" onclick="closeReceipt()">Done</button>
+      <button class="btn" style="width:100%; margin-top:18px;" onclick="closeReceipt()">Done</button>
     </div>
   </div>
 
@@ -635,6 +1408,27 @@
     let isAdmin = false;
     let searchTimer = null;
     let storeReqSeq = 0;
+
+    // Theme handling (light / dark zinc)
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      btn.innerHTML = theme === 'dark'
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
+      try { localStorage.setItem('theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    (function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('theme') || 'light'; } catch (_) {}
+      applyTheme(saved);
+    })();
 
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
@@ -724,7 +1518,7 @@
         const qs = params.toString();
         const res = await fetch('/api/catalog' + (qs ? '?' + qs : ''));
         const data = await res.json();
-        if (reqId !== storeReqSeq) return; // Ignore stale out-of-order response
+        if (reqId !== storeReqSeq) return;
         if (!res.ok) {
           showToast(data.error || 'Failed to filter catalog', true);
           return;
@@ -813,14 +1607,14 @@
 
       if (storeItems.length === 0) {
         grid.innerHTML = hasFilters
-          ? `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--muted);">
+          ? `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--muted-foreground);">
                No products match your search or price filters.
                <div style="margin-top:12px;">
                  <button class="btn-secondary" onclick="resetStoreFilters()">Clear Filters</button>
                </div>
              </div>`
-          : `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--muted);">
-               No products found. Switch to <strong>Admin Panel</strong> to add items.
+          : `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--muted-foreground);">
+               No products found. Switch to <strong style="color:var(--foreground);">Admin Panel</strong> to add items.
              </div>`;
         return;
       }
@@ -828,22 +1622,36 @@
       grid.innerHTML = storeItems.map(it => {
         let specs = [];
         if (it.type === 'iphone') {
-          specs = [`Chip: ${fmt(it.chip)}`, `Storage: ${fmt(it.storage)}`, `Color: ${fmt(it.color)}`];
+          specs = [
+            { k: 'Chip', v: fmt(it.chip) },
+            { k: 'Storage', v: fmt(it.storage) },
+            { k: 'Color', v: fmt(it.color) }
+          ];
         } else if (it.type === 'laptop') {
-          specs = [`Chip: ${fmt(it.chip)}`, `RAM: ${fmt(it.ram)}`, `Storage: ${fmt(it.storage)}`];
+          specs = [
+            { k: 'Chip', v: fmt(it.chip) },
+            { k: 'RAM', v: fmt(it.ram) },
+            { k: 'Storage', v: fmt(it.storage) }
+          ];
         } else {
-          specs = [`Generation: ${fmt(it.generation)}`, `Feature: ${fmt(it.feature)}`, `Battery: ${it.battery} hrs`];
+          specs = [
+            { k: 'Generation', v: fmt(it.generation) },
+            { k: 'Feature', v: fmt(it.feature) },
+            { k: 'Battery', v: `${it.battery} hrs` }
+          ];
         }
         const inCart = getCartQty(it.type, it.id);
         return `
           <div class="card">
             <div>
               <div class="card-top">
-                <span class="badge">${escapeHtml(categoryLabel(it.type))} • ID #${it.id}</span>
+                <span class="badge">${escapeHtml(categoryLabel(it.type))} · #${it.id}</span>
                 ${inCart > 0 ? `<span class="in-cart-tag">${inCart} in cart</span>` : ''}
               </div>
               <h3>${escapeHtml(fmt(it.model))}</h3>
-              <ul class="specs">${specs.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+              <ul class="specs">
+                ${specs.map(s => `<li><span class="spec-label">${escapeHtml(s.k)}</span><span class="spec-val">${escapeHtml(s.v)}</span></li>`).join('')}
+              </ul>
             </div>
             <div>
               <div class="price-row">
@@ -976,9 +1784,9 @@
           <div class="cart-item-top">
             <div>
               <div class="cart-item-title">${escapeHtml(fmt(item.model))}</div>
-              <div class="cart-item-meta">${escapeHtml(item.label)} • $${item.price.toLocaleString()} each • ${item.stock} left</div>
+              <div class="cart-item-meta">${escapeHtml(item.label)} · $${item.price.toLocaleString()} each · ${item.stock} left</div>
             </div>
-            <strong>$${(item.price * item.qty).toLocaleString()}</strong>
+            <strong class="tabular">$${(item.price * item.qty).toLocaleString()}</strong>
           </div>
           <div class="cart-item-bottom">
             <div class="qty-stepper">
@@ -999,12 +1807,12 @@
       let tierText = '';
       let tierClass = 'tier-box';
       if (subtotal >= 5000) {
-        tierText = '15% top-tier basket discount unlocked (Order >= $5,000)!';
+        tierText = '15% top-tier basket discount unlocked (Order >= $5,000).';
         tierClass = 'tier-box max';
       } else if (subtotal >= 2000) {
-        tierText = `10% unlocked! Add $${(5000 - subtotal).toLocaleString()} more for 15% OFF.`;
+        tierText = `10% unlocked · Add $${(5000 - subtotal).toLocaleString()} more for 15% OFF.`;
       } else if (totalQty >= 3) {
-        tierText = `5% unlocked! Add $${(2000 - subtotal).toLocaleString()} more for 10% OFF.`;
+        tierText = `5% unlocked · Add $${(2000 - subtotal).toLocaleString()} more for 10% OFF.`;
       } else {
         const neededItems = 3 - totalQty;
         tierText = `Add $${(2000 - subtotal).toLocaleString()} more for 10% OFF, or ${neededItems} more item${neededItems === 1 ? '' : 's'} for 5% OFF.`;
@@ -1012,10 +1820,10 @@
 
       footerEl.innerHTML = `
         <div class="${tierClass}">${tierText}</div>
-        <div class="receipt-row"><span>Items</span><span>${totalQty}</span></div>
-        <div class="receipt-row"><span>Subtotal</span><span>$${subtotal.toLocaleString()}</span></div>
-        <div class="receipt-row"><span>Discount (${escapeHtml(msg)})</span><span>-$${disc.toLocaleString()}</span></div>
-        <div class="receipt-row total"><span>ESTIMATED TOTAL</span><span>$${total.toLocaleString()}</span></div>
+        <div class="receipt-row summary"><span>Items</span><span>${totalQty}</span></div>
+        <div class="receipt-row summary"><span>Subtotal</span><span>$${subtotal.toLocaleString()}</span></div>
+        <div class="receipt-row summary"><span>Discount (${escapeHtml(msg)})</span><span>-$${disc.toLocaleString()}</span></div>
+        <div class="receipt-row total"><span>Estimated Total</span><span>$${total.toLocaleString()}</span></div>
         <div class="drawer-actions">
           <button class="btn-secondary" onclick="clearCart()">Clear</button>
           <button class="btn" id="checkoutBtn" onclick="checkoutCart()">Checkout Order</button>
@@ -1050,7 +1858,7 @@
           <div class="receipt-row">
             <div>
               <strong>${escapeHtml(fmt(it.product))} × ${it.qty}</strong>
-              <span class="receipt-sub">${escapeHtml(categoryLabel(it.type))} • $${it.unitPrice.toLocaleString()} each</span>
+              <span class="receipt-sub">${escapeHtml(categoryLabel(it.type))} · $${it.unitPrice.toLocaleString()} each</span>
             </div>
             <span>$${it.lineTotal.toLocaleString()}</span>
           </div>
@@ -1058,11 +1866,11 @@
 
         document.getElementById('receiptBody').innerHTML = `
           ${itemRows}
-          <div class="receipt-row"><span>Total Items</span><span>${data.totalQty}</span></div>
-          <div class="receipt-row"><span>Subtotal</span><span>$${data.subtotal.toLocaleString()}</span></div>
-          <div class="receipt-row"><span>Discount</span><span>${escapeHtml(data.discountMsg)}</span></div>
-          <div class="receipt-row"><span>Discount Saved</span><span>-$${data.discount.toLocaleString()}</span></div>
-          <div class="receipt-row total"><span>TOTAL PAID</span><span>$${data.total.toLocaleString()}</span></div>
+          <div class="receipt-row summary"><span>Total Items</span><span>${data.totalQty}</span></div>
+          <div class="receipt-row summary"><span>Subtotal</span><span>$${data.subtotal.toLocaleString()}</span></div>
+          <div class="receipt-row summary"><span>Discount</span><span>${escapeHtml(data.discountMsg)}</span></div>
+          <div class="receipt-row summary"><span>Discount Saved</span><span>-$${data.discount.toLocaleString()}</span></div>
+          <div class="receipt-row total"><span>Total Paid</span><span>$${data.total.toLocaleString()}</span></div>
         `;
 
         cart = [];
@@ -1175,30 +1983,32 @@
 
       adminCatalog.iphones.forEach(p => rows.push({
         type: 'iphone', cat: 'iPhone', id: p.id, model: p.model,
-        details: `${fmt(p.chip)} • ${fmt(p.storage)} • ${fmt(p.color)}`, price: p.price, stock: p.stock
+        details: `${fmt(p.chip)} · ${fmt(p.storage)} · ${fmt(p.color)}`, price: p.price, stock: p.stock
       }));
       adminCatalog.laptops.forEach(p => rows.push({
         type: 'laptop', cat: 'MacBook', id: p.id, model: p.model,
-        details: `${fmt(p.chip)} • ${fmt(p.ram)} • ${fmt(p.storage)}`, price: p.price, stock: p.stock
+        details: `${fmt(p.chip)} · ${fmt(p.ram)} · ${fmt(p.storage)}`, price: p.price, stock: p.stock
       }));
       adminCatalog.airpods.forEach(p => rows.push({
         type: 'airpods', cat: 'AirPods', id: p.id, model: p.model,
-        details: `${fmt(p.generation)} • ${fmt(p.feature)} • ${p.battery}h`, price: p.price, stock: p.stock
+        details: `${fmt(p.generation)} · ${fmt(p.feature)} · ${p.battery}h`, price: p.price, stock: p.stock
       }));
 
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td>${escapeHtml(r.cat)}</td>
-          <td>${r.id}</td>
+          <td><span class="badge">${escapeHtml(r.cat)}</span></td>
+          <td class="tabular">${r.id}</td>
           <td><strong>${escapeHtml(fmt(r.model))}</strong></td>
-          <td>${escapeHtml(r.details)}</td>
-          <td>$${r.price.toLocaleString()}</td>
+          <td style="color:var(--muted-foreground);">${escapeHtml(r.details)}</td>
+          <td class="tabular">$${r.price.toLocaleString()}</td>
           <td>
-            <input type="number" id="stk-${r.type}-${r.id}" value="${r.stock}" min="0" style="width:75px; padding:4px 8px;" />
+            <input class="stock-input" type="number" id="stk-${r.type}-${r.id}" value="${r.stock}" min="0" />
           </td>
-          <td style="display:flex; gap:6px;">
-            <button class="btn-secondary" onclick="updateStock('${r.type}', ${r.id})">Update</button>
-            <button class="btn-danger" onclick="deleteProduct('${r.type}', ${r.id})">Delete</button>
+          <td>
+            <div class="actions-group">
+              <button class="btn-secondary" onclick="updateStock('${r.type}', ${r.id})">Update</button>
+              <button class="btn-danger" onclick="deleteProduct('${r.type}', ${r.id})">Delete</button>
+            </div>
           </td>
         </tr>
       `).join('');
